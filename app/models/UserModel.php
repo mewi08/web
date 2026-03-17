@@ -16,7 +16,7 @@ class UserModel {
             INSERT INTO users (moodle_id, name, last_name, email)
             VALUES (?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE
-                email = VALUES(email),
+                email      = VALUES(email),
                 updated_at = NOW()
         ";
         $stmt = $this->pdo->prepare($sql);
@@ -44,7 +44,7 @@ class UserModel {
                 document_type     = ?,
                 document_number   = ?,
                 phone             = ?,
-                company_role      = ?,
+                company_rol       = ?,
                 profile_completed = TRUE,
                 updated_at        = NOW()
             WHERE moodle_id = ?
@@ -54,7 +54,7 @@ class UserModel {
             $data['document_type'],
             $data['document_number'],
             $data['phone'],
-            $data['company_role'],
+            $data['company_rol'],
             $data['moodle_id']
         ]);
     }

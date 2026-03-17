@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const userId   = video.dataset.userId;
     const courseId = video.dataset.courseId;
     const courseName = video.dataset.courseName;
-    console.log("courseName:", courseName);
     
     let lastSent   = -1;
     let isSending  = false;
@@ -40,7 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const duration = Math.floor(video.duration);
         if (!duration) return;
 
-        // Usar segundos únicos vistos, no currentTime
         const watched    = watchedSegments.size;
         const percentage = Math.min(100, Math.floor((watched / duration) * 100));
 
