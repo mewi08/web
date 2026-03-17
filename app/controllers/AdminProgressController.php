@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/../../vendor/autoload.php';
+
+use App\Database\Connection;
+use App\Services\VideoTrackingService;
 session_start();
 
-require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../app/database/Connection.php';
-require_once __DIR__ . '/../../app/services/VideoTrackingService.php';
 
 if (empty($_SESSION['user_id'])) {
     http_response_code(403);
@@ -22,6 +23,7 @@ $data    = $service->getData();
 
 $progress = $data['progress'];
 $name     = $_SESSION['name_full'];
+$course_name = $_SESSION['course_name'];
 
 
 require_once __DIR__ . '/../../views/admin/progress.php';

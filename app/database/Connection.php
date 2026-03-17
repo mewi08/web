@@ -1,9 +1,8 @@
 <?php
-
-require_once __DIR__ . '/../../vendor/autoload.php';
+namespace App\Database;
 
 use Dotenv\Dotenv;
-
+use PDO;
 class Connection {
 
     private $pdo;

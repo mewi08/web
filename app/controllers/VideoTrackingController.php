@@ -1,7 +1,7 @@
 <?php
-
-require_once __DIR__ . '/../database/Connection.php';
-require_once __DIR__ . '/../models/VideoTrackingModel.php';
+namespace App\Controllers;
+use App\Database\Connection;
+use App\Models\VideoTrackingModel;
 
 class VideoTrackingController {
 
@@ -23,6 +23,7 @@ class VideoTrackingController {
 
         $user_id    = isset($data['user_id']) ? (int)$data['user_id'] : null;
         $course_id  = isset($data['course_id']) ? (int)$data['course_id'] : null;
+        $course_name= isset($data['course_name']) ? trim($data['course_name']) : 'Unknow course';
         $video_id   = isset($data['video_id']) ? (int)$data['video_id'] : null;
         $watched    = isset($data['watched_seconds']) ? (int)$data['watched_seconds'] : 0;
 
@@ -38,21 +39,26 @@ class VideoTrackingController {
             return;
         }
 
-        $pdo = Connection::getInstance()->getConnection();
+        try {
+            $pdo = Connection::getInstance()->getConnection();
+            $tracking = new VideoTrackingModel($pdo);
+            $result = $tracking->saveProgress([
+                "user_id" => $user_id,
+                "course_id" => $course_id,
+                "course_name"=> $course_name,
+                "video_id" => $video_id,
+                "watched_seconds" => $watched,
+                "percentage" => $percentage,
+                "status" => $status
+            ]);
+            echo json_encode([
+                "status" => $result ? "success" : "error"
+            ]);
 
-        $tracking = new VideoTrackingModel($pdo);
-
-        $result = $tracking->saveProgress([
-            "user_id" => $user_id,
-            "course_id" => $course_id,
-            "video_id" => $video_id,
-            "watched_seconds" => $watched,
-            "percentage" => $percentage,
-            "status" => $status
-        ]);
-
-        echo json_encode([
-            "status" => $result ? "success" : "error"
-        ]);
+        } catch (\Exception $e) {
+            echo json_encode([
+                "error" => $e->getMessage()
+            ]);
+        }
     }
 }

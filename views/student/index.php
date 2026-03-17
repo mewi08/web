@@ -30,7 +30,8 @@
             <div class="modal-body p-0">
                 <video id="video" class="w-100" controls
                     data-user-id="<?= htmlspecialchars($user_id) ?>"
-                    data-course-id="<?= htmlspecialchars($course_id) ?>">
+                    data-course-id="<?= htmlspecialchars($course_id) ?>"
+                    data-course-name="<?=htmlspecialchars($course_name ?? '')?>">
                     <source id="videoSource" src="" type="video/mp4">
                     Your browser does not support the video element.
                 </video>

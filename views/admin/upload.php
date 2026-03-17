@@ -34,10 +34,6 @@
                 <textarea id="description" class="form-control" rows="3" placeholder="Video description"></textarea>
             </div>
             <div class="mb-3">
-                <label class="form-label">Duration (seconds)</label>
-                <input type="number" id="duration" class="form-control" min="1" placeholder="e.g. 120">
-            </div>
-            <div class="mb-3">
                 <label class="form-label">Video file (mp4, webm, ogg — max 500MB)</label>
                 <input type="file" id="video-file" class="form-control" accept="video/mp4,video/webm,video/ogg">
             </div>

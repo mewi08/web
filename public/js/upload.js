@@ -1,20 +1,18 @@
 function uploadVideo() {
     const title       = document.getElementById('title').value.trim();
     const description = document.getElementById('description').value.trim();
-    const duration    = document.getElementById('duration').value;
     const videoFile   = document.getElementById('video-file').files[0];
     const btn         = document.getElementById('uploadBtn');
 
-    if (!title || !description || !duration || !videoFile) {
+    if (!title || !description || !videoFile) {
         showMessage('All fields are required', 'error');
         return;
     }
 
     const formData = new FormData();
-    formData.append('title',            title);
-    formData.append('description',      description);
-    formData.append('duration_seconds', duration);
-    formData.append('video',            videoFile);
+    formData.append('title',       title);
+    formData.append('description', description);
+    formData.append('video',       videoFile);
 
     document.getElementById('progressContainer').classList.remove('d-none');
     btn.disabled = true;
@@ -60,6 +58,5 @@ function showMessage(text, type) {
 function clearForm() {
     document.getElementById('title').value       = '';
     document.getElementById('description').value = '';
-    document.getElementById('duration').value    = '';
     document.getElementById('video-file').value  = '';
 }

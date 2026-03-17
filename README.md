@@ -63,6 +63,7 @@ It is integrated with **Moodle via LTI 1.1**.
 web/
 │
 ├── api/
+│   ├── export_progress.php
 │   ├── save_progress.php
 │   ├── toggle_video.php
 │   └── upload_video.php
@@ -88,6 +89,7 @@ web/
 │   │   └── VideoTrackingModel.php
 │   │
 │   └── services/
+│       ├── ExportService.php
 │       ├── LTIService.php
 │       ├── VideoService.php
 │       └── VideoTrackingService.php
@@ -143,7 +145,7 @@ Create a `.env` file in the root of the project:
 
 ```env
 DB_HOST=localhost
-DB_PORT=3306
+DB_PORT=your_post
 DB_NAME=your_database
 DB_USER=your_user
 DB_PASS=your_password
@@ -154,15 +156,7 @@ LTI_SECRET=your_lti_secret
 
 Do NOT edit credentials inside `Connection.php`.
 
-### 4️⃣ Set up database
-
-Import the SQL schema:
-
-```bash
-mysql -u your_user -p your_database < app/database/db.sql
-```
-
-### 5️⃣ Start local server
+### 4️⃣ Start local server
 
 If using XAMPP:
 

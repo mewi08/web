@@ -1,9 +1,11 @@
 <?php
-session_start();
 
+session_start();
+error_log("SESSION course_name: " . json_encode($_SESSION));
 require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../app/database/Connection.php';
-require_once __DIR__ . '/../../app/services/VideoService.php';
+
+use App\Database\Connection;
+use App\Services\VideoService;
 
 if (empty($_SESSION['user_id'])) {
     http_response_code(403);
@@ -17,5 +19,6 @@ $videos    = $data['videos'];
 $name      = $_SESSION['name_full'];
 $user_id   = $_SESSION['user_id'];
 $course_id = $_SESSION['course_id'];
+$course_name = $_SESSION['course_name'] ?? 'Unknown Course';
 
 require_once __DIR__ . '/../../views/student/index.php';

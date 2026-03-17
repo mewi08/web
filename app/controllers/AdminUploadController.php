@@ -2,7 +2,7 @@
 session_start();
 
 require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../app/database/Connection.php';
+use App\Database\Connection;
 
 if (empty($_SESSION['user_id'])) {
     http_response_code(403);

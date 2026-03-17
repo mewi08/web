@@ -1,9 +1,9 @@
 <?php
+
 session_start();
 
 require_once __DIR__ . '/vendor/autoload.php';
-require_once __DIR__ . '/app/controllers/LaunchController.php';
-
+use App\Controllers\LaunchController;
 use Dotenv\Dotenv;
 
 $dotenv = Dotenv::createImmutable(__DIR__);

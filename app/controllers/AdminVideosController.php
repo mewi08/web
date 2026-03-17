@@ -2,8 +2,8 @@
 session_start();
 
 require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../app/database/Connection.php';
-require_once __DIR__ . '/../../app/services/VideoTrackingService.php';
+use App\Database\Connection;
+use App\Services\VideoTrackingService;
 
 if (empty($_SESSION['user_id'])) {
     http_response_code(403);

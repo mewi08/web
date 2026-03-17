@@ -1,23 +1,17 @@
 <?php
+namespace App\Controllers;
 
-require_once __DIR__ . '/../database/Connection.php';
-require_once __DIR__ . '/../models/VideoModel.php';
+use App\Database\Connection;
+use App\Models\VideoModel;
 
-class VideoController{
+class VideoController {
 
-    public function upload(){
-
-        $title            = trim($_POST['title'] ?? '');
-        $description      = trim($_POST['description'] ?? '');
-        $duration_seconds = isset($_POST['duration_seconds']) ? (int)$_POST['duration_seconds'] : 0;
+    public function upload() {
+        $title       = trim($_POST['title'] ?? '');
+        $description = trim($_POST['description'] ?? '');
 
         if (empty($title) || empty($description)) {
             echo json_encode(["error" => "Title and description are required"]);
-            return;
-        }
-
-        if ($duration_seconds <= 0) {
-            echo json_encode(["error" => "Duration must be greater than 0"]);
             return;
         }
 
@@ -40,9 +34,20 @@ class VideoController{
             return;
         }
 
+        //Automatic duration with getID3
+        $getID3           = new \getID3();
+        $fileInfo         = $getID3->analyze($file['tmp_name']);
+        $duration_seconds = isset($fileInfo['playtime_seconds'])
+            ? (int) round($fileInfo['playtime_seconds'])
+            : 0;
+
+        if ($duration_seconds <= 0) {
+            echo json_encode(["error" => "Could not determine video duration"]);
+            return;
+        }
+
         $extension  = pathinfo($file['name'], PATHINFO_EXTENSION);
         $filename   = uniqid('video_') . '.' . $extension;
-
         $uploadDir  = __DIR__ . '/../../public/video/';
         $uploadPath = $uploadDir . $filename;
 
@@ -52,11 +57,8 @@ class VideoController{
         }
 
         try {
-
-            $pdo = Connection::getInstance()->getConnection();
-
-            $video = new VideoModel($pdo);
-
+            $pdo      = Connection::getInstance()->getConnection();
+            $video    = new VideoModel($pdo);
             $video_id = $video->save([
                 'title'            => $title,
                 'description'      => $description,
@@ -65,26 +67,19 @@ class VideoController{
             ]);
 
             echo json_encode([
-                "status" => "success",
+                "status"   => "success",
                 "video_id" => $video_id
             ]);
 
-        } catch (Exception $e) {
-
+        } catch (\Exception $e) {
             unlink($uploadPath);
-
-            echo json_encode([
-                "error" => $e->getMessage()
-            ]);
-
+            echo json_encode(["error" => $e->getMessage()]);
         }
     }
 
-    public function toggle()
-    {
+    public function toggle() {
         $data = json_decode(file_get_contents("php://input"), true);
-
-        $id = isset($data['id']) ? (int)$data['id'] : null;
+        $id   = isset($data['id']) ? (int)$data['id'] : null;
 
         if (!$id) {
             echo json_encode(["error" => "Missing video id"]);
@@ -92,23 +87,16 @@ class VideoController{
         }
 
         try {
-
-            $pdo = Connection::getInstance()->getConnection();
-
-            $video = new VideoModel($pdo);
-
+            $pdo    = Connection::getInstance()->getConnection();
+            $video  = new VideoModel($pdo);
             $result = $video->toggle($id);
 
             echo json_encode([
                 "status" => $result ? "success" : "error"
             ]);
 
-        } catch (Exception $e) {
-
-            echo json_encode([
-                "error" => $e->getMessage()
-            ]);
-
+        } catch (\Exception $e) {
+            echo json_encode(["error" => $e->getMessage()]);
         }
     }
 }

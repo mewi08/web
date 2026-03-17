@@ -1,10 +1,10 @@
 <?php
+namespace App\Controllers;
 
-session_start();
+use App\Database\Connection;
+use App\Services\LTIService;
+use App\Models\UserModel;
 
-require_once __DIR__ . '/../database/Connection.php';
-require_once __DIR__ . '/../services/LTIService.php';
-require_once __DIR__ . '/../models/UserModel.php';
 
 class LaunchController {
 
@@ -27,13 +27,14 @@ class LaunchController {
         $pdo = Connection::getInstance()->getConnection();
 
         $userModel = new UserModel($pdo);
-        $userModel->save($_POST);
+        $userModel->saveSession($_POST);
         
-        $_SESSION['course_id'] = $_POST['context_id']  ?? null;
-        $_SESSION['user_id'] = $_POST['user_id'];
-        $_SESSION['roles']   = $_POST['roles'] ?? '';
-        $_SESSION['name_full'] = $_POST['lis_person_name_full'] ?? 'User';
-
+        $_SESSION['course_id']   = $_POST['context_id']  ?? null;
+        $_SESSION['course_name'] = $_POST['context_title'] ?? null;
+        $_SESSION['user_id']     = $_POST['user_id'];
+        $_SESSION['roles']       = $_POST['roles'] ?? '';
+        $_SESSION['name_full']   = $_POST['lis_person_name_full'] ?? 'User';
+        
         $this->redirect();
     }
 

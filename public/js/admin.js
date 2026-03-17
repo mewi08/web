@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
         tbody.innerHTML = progress.map(row => `
             <tr>
                 <td>${row.student_name}</td>
-                <td>${row.course_id}</td>
+                <td>${row.course_name}</td>
                 <td>${escapeHtml(row.video_title)}</td>
                 <td>
                     <div class="progress" style="height:20px;">

@@ -1,5 +1,8 @@
 <?php
+namespace App\Models;
 
+use PDO;
+use InvalidArgumentException;
 class VideoTrackingModel{
 
     private $pdo;
@@ -18,11 +21,10 @@ class VideoTrackingModel{
 
         $sql = "
             INSERT INTO video_tracking
-                (user_id, course_id, video_id, watched_seconds, percentage, status, started_at, completed_at)
+                (user_id, course_id, course_name, video_id, watched_seconds, percentage, status, started_at, completed_at)
             VALUES
-                (?, ?, ?, ?, ?, ?,
-                    IF(? > 0, NOW(), NULL),
-                    IF(? = 'completed', NOW(), NULL)
+                (?, ?, ?, ?, ?, ?, ?,
+                    IF(? > 0, NOW(), NULL), NULL
                 )
             ON DUPLICATE KEY UPDATE
                 watched_seconds = IF(status = 'completed', watched_seconds, GREATEST(watched_seconds, VALUES(watched_seconds))),
@@ -38,12 +40,12 @@ class VideoTrackingModel{
         return $stmt->execute([
             $data['user_id'],
             $data['course_id'],
+            $data['course_name'] ?? '',
             $data['video_id'],
             $data['watched_seconds'],
             $data['percentage'],
             $data['status'],
-            $data['watched_seconds'],
-            $data['status']
+            $data['watched_seconds'],  
         ]);
     }
 
@@ -53,6 +55,7 @@ class VideoTrackingModel{
             SELECT 
                 CONCAT(u.name, ' ', u.last_name) AS student_name,
                 vt.course_id,
+                vt.course_name,
                 v.title        AS video_title,
                 vt.percentage,
                 vt.status,
@@ -70,16 +73,15 @@ class VideoTrackingModel{
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
+    
     // Get general statistics
     public function getStats(): array {
         $sql = "
-            SELECT
-                COUNT(*)                                        AS total_students,
-                SUM(status = 'completed')                       AS completed,
-                SUM(status = 'in progress')                     AS in_progress,
-                SUM(status = 'not started')                     AS not_started,
-                ROUND(AVG(percentage), 2)                       AS avg_percentage
+            SELECT COUNT(*) AS total_students,
+                SUM(status = 'completed')    AS completed,
+                SUM(status = 'in progress')  AS in_progress,
+                SUM(status = 'not started')  AS not_started,
+                ROUND(AVG(percentage), 2)    AS avg_percentage
             FROM video_tracking
         ";
 

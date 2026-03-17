@@ -1,7 +1,8 @@
 <?php
+namespace App\Services;
+use PDO;
+Use App\Models\VideoModel;
 
-require_once __DIR__ . '/../database/Connection.php';
-require_once __DIR__ . '/../models/VideoModel.php';
 
 class VideoService {
 
