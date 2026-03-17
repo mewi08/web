@@ -18,14 +18,17 @@ It is integrated with **Moodle via LTI 1.1**.
 - Automatic saving of watched time
 - Completion detection based on percentage (95% threshold)
 
+---
+
 ### 👨‍💼 Admin Side
 
 - Video upload (mp4, webm, ogg — max 500MB)
 - Enable / Disable videos
+- Export student progress to Excel
 - View tracking records per student
 - Monitor:
   - Student name
-  - Course ID
+  - Course name
   - Video title
   - Percentage watched
   - Status (not started / in progress / completed)
